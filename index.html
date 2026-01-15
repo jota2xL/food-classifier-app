@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodAI - Clasificador de Comida</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🍕</span>
+                <span class="logo-text">Food<span class="highlight">AI</span></span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Inicio</a>
+                <a href="#about" class="nav-link">Acerca</a>
+                <a href="#tech" class="nav-link">Tecnología</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Identifica <span class="gradient-text">cualquier comida</span> 
+                    con Inteligencia Artificial
+                </h1>
+                <p class="hero-subtitle">
+                    Sube una foto y descubre qué es con Deep Learning y Transfer Learning. 
+                    Modelo entrenado con más de 10,000 imágenes.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        <span>📸</span> Subir Foto
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToDemo()">
+                        <span>👀</span> Ver Demo
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card card-1">🍕 Pizza</div>
+                <div class="floating-card card-2">🍔 Hamburguesa</div>
+                <div class="floating-card card-3">🍣 Sushi</div>
+                <div class="floating-card card-4">🍝 Pasta</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classifier Section -->
+    <section class="classifier" id="classifier">
+        <div class="container">
+            <h2 class="section-title">Clasificador de Comida</h2>
+            <p class="section-subtitle">Arrastra una imagen o haz click para seleccionar</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <div class="upload-content" id="uploadContent">
+                    <div class="upload-icon">📁</div>
+                    <p class="upload-text">Arrastra una imagen aquí</p>
+                    <p class="upload-subtext">o haz click para seleccionar</p>
+                    <p class="upload-formats">PNG, JPG, JPEG (máx. 5MB)</p>
+                </div>
+                
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="previewImage" alt="Preview">
+                    <button class="btn-remove" onclick="removeImage()">✕</button>
+                </div>
+            </div>
+
+            <button class="btn btn-classify" id="classifyBtn" style="display: none;" onclick="classifyImage()">
+                <span class="btn-loader" id="btnLoader" style="display: none;"></span>
+                <span id="btnText">🔍 Clasificar Imagen</span>
+            </button>
+
+            <div class="results" id="results" style="display: none;">
+                <h3 class="results-title">Resultados:</h3>
+                <div class="result-card">
+                    <div class="result-main">
+                        <span class="result-emoji" id="resultEmoji">🍕</span>
+                        <div class="result-info">
+                            <h4 class="result-label" id="resultLabel">Pizza</h4>
+                            <p class="result-confidence">Confianza: <span id="resultConfidence">87.5</span>%</p>
+                        </div>
+                    </div>
+                    <div class="result-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="other-predictions">
+                    <h4 class="other-title">Otras posibilidades:</h4>
+                    <div id="otherResults"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Sobre el Proyecto</h2>
+                <p class="about-text">
+                    Este proyecto forma parte del <strong>Assignment Brief - Unit 25: Applied Machine Learning</strong> 
+                    del programa Pearson HND en Computer Science & AI.
+                </p>
+                <p class="about-text">
+                    Desarrollado utilizando técnicas avanzadas de Deep Learning y Transfer Learning, 
+                    el modelo puede identificar 10 categorías diferentes de alimentos con una precisión 
+                    superior al 85%.
+                </p>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">87.2%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Categorías</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Imágenes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">&lt;1s</div>
+                        <div class="stat-label">Tiempo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Section -->
+    <section class="tech" id="tech">
+        <div class="container">
+            <h2 class="section-title">Tecnología Utilizada</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">🧠</div>
+                    <h3>ResNet50</h3>
+                    <p>Arquitectura de red neuronal profunda con skip connections</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🔄</div>
+                    <h3>Transfer Learning</h3>
+                    <p>Aprovecha conocimiento de ImageNet para mejor accuracy</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">⚡</div>
+                    <h3>TensorFlow</h3>
+                    <p>Framework líder en Machine Learning y Deep Learning</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🎨</div>
+                    <h3>Data Augmentation</h3>
+                    <p>Mejora el modelo con transformaciones de imágenes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                Proyecto Final - Unit 25: Applied Machine Learning<br>
+                Pearson HND - Computer Science & AI
+            </p>
+            <p class="footer-disclaimer">
+                Este es un proyecto académico con fines educativos. 
+                Los resultados son demostrativos y pueden no reflejar precisión en producción.
+            </p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
